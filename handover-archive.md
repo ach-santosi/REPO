@@ -83,3 +83,9 @@ repo-otak/ (PUBLIK — ZERO USER DATA)
 ```
 - **Header Bukti Wajib di Respons Sesi:** `Memori: [Sync/Pending] | Tier: [1/2/3] | Skill: [primary (+ secondary)]`.
 - **Rencana Implementasi `[S02]` (4 Milestone):** M1 (`core/` + `build_brain.py` + `dist/` + `bootstrap/` + `registry/`) → M2 (7 `skills/`) → M3 (`templates/user-workspace/` + `scripts/` + `tests/`) → M4 (`.github/workflows/` + `evals/` + rilis `v1.0.0`).
+
+### `[S01]` 2026-12-31 — Selesai Fase 0–3 & Implementasi Milestone 1 (`ach-santosi/OTAK-AI` PR #1)
+- **Dicapai:** Memori 2-lapis aktif; audit `AI-Orchestra`; riset lengkap Fase 2; spesifikasi terkunci Fase 3A–3B (`handover-archive.md` `[S01]`); repo publik `ach-santosi/OTAK-AI` dipasang ke Project ini; **Milestone 1 selesai & terverifikasi (5/5 test OK)** di branch `feat/m1-core-kernel` → PR #1 (`https://github.com/ach-santosi/OTAK-AI/pull/1`).
+- **Belum Selesai:** Merge PR #1; implementasi Milestone 2 (7 `skills/*.md`), Milestone 3 (`templates/user-workspace/` + skrip Python delta/dashboard/sync + tests), dan Milestone 4 (`.github/workflows/` + `evals/` Promptfoo + rilis `v1.0.0`).
+- **Langkah Pertama di Sesi Berikutnya (`[S02]`):** Baca `research-log.md`, pastikan PR #1 sudah di-merge (atau lanjut dari `feat/m1-core-kernel`), lalu bangun **Milestone 2: 7 file `skills/*.md`** + aktifkan `--require-skill-files` di validator.
+
