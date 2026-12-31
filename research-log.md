@@ -7,7 +7,7 @@
 
 ## 1. Fokus Riset Aktif & Scope Lock
 - **Topik Utama:** Perancangan & implementasi AI Asisten Multi-Talenta sangat canggih berbasis `Konektor/MCP → Project Instructions → GitHub` (2 repo) untuk ChatGPT, Claude, & Antigravity
-- **Fase Saat Ini:** Fase 4 → **PR #8 Ter-merge (`2f2ee4c`), Brain CI `main`, Tier 3 Re-Audit `LOLOS`, & Live E2E `@2f2ee4c` 100% PASS — Siap Eksekusi Tag Publik `v1.0.0` & `v1`**
+- **Fase Saat Ini:** Fase 4 → **PR #9 (`01fd881`) Menutup Tuntas Audit ChatGPT (`K-01..02`, `S-01..04`, `R-01..02`, WAL Allowlist) & Brain CI `#53018653597` PASS — Siap Merge & Re-Audit Final**
 - **Target Hasil:** Repositori publik `ach-santosi/OTAK-AI` v1 + template `repo-proyek` (privat pengguna) yang anti-lupa, anti-putar, berani menolak berbasis bukti/data, multi-talenta, & cepat di iPhone/iPad
 - **Di Luar Lingkup (Out of Scope):** Menaruh memori/data pribadi pengguna di `ach-santosi/OTAK-AI`; membangun pabrik software kaku 1-domain seperti `AI-Orchestra`
 - **Kendala Utama:** Mobile-first (iPhone/iPad), langganan berbayar **hanya Antigravity** (tanpa langganan ChatGPT/Claude & tanpa API key developer), multi-domain (produktivitas + bisnis/riset + teknis/coding); `OTAK-AI` tetap kompatibel lintas platform sebagai repo publik
@@ -46,21 +46,16 @@
 ---
 
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
-- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `2f2ee4c1a3d74fff9a4f45b05221881de429c738`):**
-  1. **Seluruh Pre-Release Gate Teknis LULUS 100% pada `2f2ee4c`:** PR #8 ter-merge, Brain CI `main` HIJAU, Tier 3 Re-Audit `LOLOS` (`0 KRITIS`, `0 SEDANG`), Blind Behavioral Eval `14/14` skenario (`23/23` regex) PASS, dan Live E2E SHA-pinned `@2f2ee4c` (memory-sync + template-sync upgrade, 0 PAT) PASS.
-  2. **Catatan Teknis Tag Push:** `brain-eval.yml` memiliki trigger `push: tags: ["v*"]`; tanpa API key, disable sementara via `gh workflow disable brain-eval.yml -R ach-santosi/OTAK-AI` sebelum push tag agar tidak muncul run merah di Release.
-  3. **Menunggu Persetujuan Pemilik untuk Eksekusi Rilis:** (a) buat tag publik `v1.0.0` + `v1` + GitHub Release `v1.0.0` (dengan pengungkapan keterbatasan & catatan migrasi 1x `build_dashboard.py` untuk pengguna CLI repo lama), (b) tentukan nasib repo privat `ach-santosi/otak-e2e-test`, (c) push checkpoint `REPO`.
+- **Status Rilis (`ach-santosi/OTAK-AI` PR #9 = `01fd88150c89dfb3db32e6db801e9ad743d3ac40`):**
+  1. **Audit Independen ChatGPT pada `2f2ee4c`:** Putusan **`BLOCKED`** (`KRITIS: 2 | SEDANG: 4 | RINGAN: 2`: `K-01` symlink archive traversal, `K-02` belum ada bukti publik CI untuk L3 Security Verifier, `S-01` trigger tag `brain-eval.yml`, `S-02` dangling graph nodes, `S-03` assignment AST alias, `S-04` klasifikasi URL `evidence_audit.py`, `R-01` batas TTL, `R-02` duplikasi nomor shard).
+  2. **Perbaikan Lengkap di PR #9 (`https://github.com/ach-santosi/OTAK-AI/pull/9`, commit `01fd881`):** Seluruh `K-01..02`, `S-01..04`, `R-01..02`, penyelarasan pola tag 4 JSON Schema, & allowlist target WAL di `merge_delta.py` telah ditutup dan diuji **47/47 unit test PASS**.
+  3. **Sisa Langkah Sebelum Tag `v1.0.0` & `v1`:** (a) Merge PR #9 ke `main` + cek Brain CI `main` (yang kini menjalankan `security_hygiene_audit.py --target .` secara publik), (b) Re-audit cepat ChatGPT pada SHA `main` hasil merge PR #9, (c) Eksekusi tag `v1.0.0` + `v1` & Release Notes transparan.
 - **Temuan Terverifikasi (`[VERIFIED]`):**
-  - **`ach-santosi/OTAK-AI` `main` (`2f2ee4c1a3d74fff9a4f45b05221881de429c738`, PR #8 ter-merge):**
-    - **Brain CI `main` HIJAU:** Run **`#53016152001`** (`success`, **46/46 unit test OK**), `CORE_BUNDLE.md` `7.731/8.192` B (461 B headroom), `validate_brain.py` PASS, `security_hygiene_audit.py` **`LOLOS`** (`KRITIS: 0 | SEDANG: 0 | RINGAN: 0 | Files: 72`).
-    - **Uji Live E2E SHA-Pinned (`ach-santosi/otak-e2e-test` privat → `ach-santosi/OTAK-AI@2f2ee4c...`, 0 PAT):**
-      - `rw-memory-sync.yml@2f2ee4c` (**Run `#53016287272` PASS**, `636b39b` → `a654253`): delta `tags`/`links` ter-merge, 4 file `.ai/memory/search/*.json` otomatis terbentuk, `query_memory.py` mengembalikan `DEC-003` → `FCT-002` → `SES-S03-01`, `evidence_audit.py` `LOLOS`.
-      - `rw-template-sync.yml@2f2ee4c` (**Run `#53016401613` PASS**, `a654253` → `53c2aa6`): `mode: upgrade` memperbarui `AGENTS.md` (L2/L3 & `.ai/memory/search/`), data pengguna utuh, 0 HTTP 403, `validate_workspace.py` PASS.
-    - **Benchmark Skala Besar (1.403 item):** build `.ai/memory/search/` **`249,3 ms`**, query BM25+1-hop **`24,31 ms`**.
-    - **Tier 3 Fresh-Context Audit & Re-Audit:** Putaran 1 (`3a94bb4`) menemukan `2 KRITIS + 5 SEDANG + 5 RINGAN`; seluruhnya ditutup di `b8b57fc` & `8519ed1`; Re-Audit independen **`LOLOS`** (`0 KRITIS | 0 SEDANG`).
-    - **Blind Behavioral Eval (`5` suite, 0 API key):** **14/14 skenario PASS** (**23/23 regex deterministik PASS**, termasuk `specialist-depth.yaml` `3/3` / `8/8` regex).
+  - **PR #9 `fix/audit-v1-blockers` (`01fd881`):**
+    - **Brain CI PR #9 HIJAU (Publik):** Run **`#53018653597`** (Job `#164166092825`, 5s) — mencakup `build_brain.py --check` (`7.731/8.192` B), `validate_brain.py`, `validate_workspace.py`, **`security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0)**, & **47/47 unit test OK**.
+  - **`ach-santosi/OTAK-AI` `main` (`2f2ee4c`, PR #8 ter-merge):** Brain CI `#53016152001` PASS; Live E2E `@2f2ee4c` (`rw-memory-sync.yml` `#53016287272` & `rw-template-sync.yml` `#53016401613`) PASS; Blind Behavioral Eval `14/14` skenario (`23/23` regex) PASS; Benchmark 1.403 item (`249,3 ms` build / `24,31 ms` query).
 - **Belum Dijalankan / Batas Metodologi (`[BELUM TERBUKTI]` — Wajib Dicantumkan di Release Notes `v1.0.0`):**
-  - Multi-provider Promptfoo CI (`brain-eval.yml`) belum dieksekusi karena 0 API key developer (*owner waiver* eksplisit untuk v1.0.0); 14/14 behavioral eval adalah single-platform *fresh-context* Antigravity; `atomic_write_text()` belum memanggil `fsync` direktori induk pasca-`os.replace()`.
+  - Multi-provider Promptfoo CI (`brain-eval.yml`) belum dieksekusi karena 0 API key developer (*owner waiver* eksplisit untuk v1.0.0); 14/14 behavioral eval adalah single-platform *fresh-context* Antigravity; live E2E privat bersifat *owner-supplied*; `security_hygiene_audit.py` adalah baseline statis Python stdlib; `atomic_write_text()` belum memanggil `fsync` direktori induk pasca-`os.replace()`.
 
 ---
 
