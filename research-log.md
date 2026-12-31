@@ -47,17 +47,19 @@
 
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
 - **Status Rilis & Implementasi Aktif (Pra-Tag `v1.0.0` / `v1`):**
-  1. **Dasar Sebelumnya (`f7c918e`):** Lulus audit ChatGPT `READY WITH CONDITIONS`; kini ditahan sementara untuk memasukkan paket peningkatan `1C, 2A, 3A` di branch `feat/retrieval-and-specialist-skills` sebelum rilis `v1.0.0` & `v1`.
+  1. **PR #8 (`https://github.com/ach-santosi/OTAK-AI/pull/8`, branch `feat/retrieval-and-specialist-skills`, commit `8519ed1cafc26bfe1696791dffdef7c086786f99`):** Terbuka & SIAP MERGE setelah lulus seluruh gate teknis lokal & CI.
   2. **Catatan Teknis Tag Push:** `brain-eval.yml` memiliki trigger `push: tags: ["v*"]`; tanpa API key, push tag akan memicu run merah kecuali `brain-eval.yml` di-disable sementara via `gh workflow disable` (atau penyesuaian sebelum rilis).
-  3. **Syarat Rilis Baru:** Setelah PR `feat/retrieval-and-specialist-skills` lulus CI deterministik + stress test 1.000+ memori + uji live E2E di `otak-e2e-test` + audit Tier 3 *fresh-context*.
+  3. **Sisa Gate Sebelum Tag `v1.0.0` & `v1`:** (a) Merge PR #8 oleh pemilik, (b) Uji live E2E SHA-pinned pada repo privat `ach-santosi/otak-e2e-test` (`rw-memory-sync.yml` + `rw-template-sync.yml` upgrade ke commit baru), (c) Putuskan nasib `otak-e2e-test` & Release Notes `v1.0.0` (termasuk catatan migrasi 1x `build_dashboard.py` bagi pengguna CLI manual repo lama).
 - **Temuan Terverifikasi (`[VERIFIED]`):**
-  - **`ach-santosi/OTAK-AI` `main` (`f7c918eb657eee32685f3fcacbc91b674ba0a9cd`, PR #7 ter-merge):** WAL Commit Journal (`.ai/inbox/.merge-txn.json`) di `merge_delta.py` + deteksi jurnal belum pulih di `validate_workspace.py` + 3 regression test crash-and-replay multi-titik. Brain CI `main` HIJAU (**Run `#52981722852`**, Job `#164042270433`, **36/36 unit test OK**).
-  - **Uji Live E2E SHA-Pinned (`ach-santosi/otak-e2e-test` privat → `ach-santosi/OTAK-AI@f7c918e...`, 0 PAT):**
-    - `rw-memory-sync.yml@f7c918e...` (**Run `#52981972497` PASS**, `f0ca7f6` → `595a808`): WAL merge sukses, `.merge-txn.json` bersih terhapus, `DASHBOARD.md` 22/100 baris, `validate_workspace.py` PASS.
-    - `rw-template-sync.yml@f7c918e...` (**Run `#52982029430` PASS**, `1118fc7` → `4e44d0b`): `mode: upgrade` pulihkan `AGENTS.md`, jaga `PROFILE.md` utuh, `--skip-workflows` 0 HTTP 403, `validate_workspace.py` PASS.
-  - **Fresh-Context Blind Behavioral Eval (Antigravity, 0 API key, commit `f7c918e`):** 4 subagent terisolasi lulus **11/11 skenario**, **15/15 regex deterministik PASS**, **11/11 rubrik PASS**.
+  - **PR #8 `feat/retrieval-and-specialist-skills` (`8519ed1`):**
+    - **Brain CI PR #8 HIJAU:** Run **`#53015532199`** (Job `#164155651673`, 9s, **46/46 unit test OK**), `CORE_BUNDLE.md` `7.731/8.192` B (461 B headroom), `validate_brain.py` PASS, `security_hygiene_audit.py` **`LOLOS`** (`KRITIS: 0 | SEDANG: 0 | RINGAN: 0 | Files: 72`).
+    - **Benchmark Skala Besar (1.403 item memori):** build indeks statis `.ai/memory/search/` **`249,3 ms`**, kueri BM25 + 1-hop graph **`24,31 ms`** (`top2 = ['FCT-9999', 'DEC-9999']`).
+    - **Tier 3 Fresh-Context Adversarial Audit & Re-Audit (Antigravity, subagent terisolasi):** Putaran 1 pada `3a94bb4` menemukan `2 KRITIS + 5 SEDANG + 5 RINGAN` (`PERLU REVISI`); seluruh `KRITIS-01..02`, `SEDANG-01..05`, `RINGAN-01..04`, & `RINGAN-NEW-01` ditutup di `b8b57fc` & `8519ed1`; Re-Audit independen memberi putusan **`LOLOS`** (`KRITIS: 0 | SEDANG: 0`, 0 regresi).
+    - **Fresh-Context Blind Behavioral Eval (`evals/suites/specialist-depth.yaml`, 0 API key):** **3/3 skenario PASS**, **8/8 regex deterministik PASS**, **3/3 rubrik PASS** (total seluruh 5 suite: **14/14 skenario PASS**, **23/23 regex PASS**).
+  - **`ach-santosi/OTAK-AI` `main` (`f7c918e`, PR #7 ter-merge):** WAL Commit Journal + Brain CI `#52981722852` (36/36 test) + Live E2E `@f7c918e` (`#52981972497` & `#52982029430`) + Audit ChatGPT `READY WITH CONDITIONS`.
 - **Belum Dijalankan / Batas Metodologi (`[BELUM TERBUKTI]`):**
-  - Multi-provider Promptfoo CI (`brain-eval.yml`) belum dieksekusi karena 0 API key developer (*owner waiver* eksplisit untuk v1.0.0); `atomic_write_text()` belum memanggil `fsync` pada direktori induk pasca-`os.replace()`.
+  - Uji live E2E SHA-pinned di `ach-santosi/otak-e2e-test` untuk commit baru `8519ed1` (baru teruji lokal pada salinan `otak-e2e-test`, belum via GitHub Actions live).
+  - Multi-provider Promptfoo CI (`brain-eval.yml`) belum dieksekusi karena 0 API key developer (*owner waiver* eksplisit untuk v1.0.0); `atomic_write_text()` belum memanggil `fsync` direktori induk pasca-`os.replace()`.
 
 ---
 
