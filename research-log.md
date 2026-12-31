@@ -7,11 +7,11 @@
 
 ## 1. Fokus Riset Aktif & Scope Lock
 - **Topik Utama:** Perancangan & implementasi AI Asisten Multi-Talenta sangat canggih berbasis `Konektor/MCP → Project Instructions → GitHub` (2 repo) untuk ChatGPT, Claude, & Antigravity
-- **Fase Saat Ini:** Fase 4 → **Lulus Audit Independen (`READY WITH CONDITIONS` pada `f7c918e`) — Menunggu Diskusi Lanjutan Sebelum Tag Publik `v1.0.0` & `v1`**
+- **Fase Saat Ini:** Fase 4 → **Implementasi Pra-Rilis `v1.0.0` (Branch `feat/retrieval-and-specialist-skills`: Hybrid Retrieval Skala Besar + 3-Layer Specialist Skills, `1C/2A/3A`)**
 - **Target Hasil:** Repositori publik `ach-santosi/OTAK-AI` v1 + template `repo-proyek` (privat pengguna) yang anti-lupa, anti-putar, berani menolak berbasis bukti/data, multi-talenta, & cepat di iPhone/iPad
 - **Di Luar Lingkup (Out of Scope):** Menaruh memori/data pribadi pengguna di `ach-santosi/OTAK-AI`; membangun pabrik software kaku 1-domain seperti `AI-Orchestra`
 - **Kendala Utama:** Mobile-first (iPhone/iPad), langganan berbayar **hanya Antigravity** (tanpa langganan ChatGPT/Claude & tanpa API key developer), multi-domain (produktivitas + bisnis/riset + teknis/coding); `OTAK-AI` tetap kompatibel lintas platform sebagai repo publik
-- **ID Sesi Terakhir:** `[S02]`
+- **ID Sesi Terakhir:** `[S03]`
 - **Terakhir Diperbarui:** 2026-12-31
 
 ---
@@ -27,6 +27,7 @@
 | 2026-12-31 | `[S01]` | Kunci 4 desain kecanggihan (1A–1D): (1A) 7 Composable Skills dengan `conflicts_with` & hirarki `Core > Pinned CON > Primary > Secondary > User`, (1B) 2-Layer CI Eval (Python deterministik tiap PR + Promptfoo khusus pemilik/rilis), (1C) 3 Adaptive Tiers dengan verifikasi eksternal/cross-model fresh-context, (1D) *Delta Inbox* (`.ai/inbox/`) + Reusable Workflow (`concurrency: cancel-in-progress: false`, event-driven + `paths-ignore`) | `[VERIFIED]` Berbasis riset 2025–2026 (Agent Skills arXiv:2602.12430 & CoSA 2026, Promptfoo Docs Des 2026, *Self-Correction Blind Spot* 64,5% arXiv:2606.05976, GitHub Actions Docs) | `[CONFIRMED]` |
 | 2026-12-31 | `[S01]` | Kunci Spesifikasi **Fase 3A (`repo-proyek`)** & **Fase 3B (`OTAK-AI`)**: *Delta Inbox* + 5 tipe memori + `DASHBOARD.md` (≤100 baris); `core/*.md` dikompilasi CI jadi `dist/CORE_BUNDLE.md` (≤8 KB, aktual 7.722 byte) untuk 1x baca mobile; `bootstrap/project-instruction.md` (≤1.800 kar., aktual 1.685 kar.); 7 skill inti; Reusable Workflows pinned `@v1` | Spesifikasi lengkap tersimpan permanen di `handover-archive.md` bagian `[S01]`; M1–M4 + perbaikan audit PR #5 (`fcff1fb`), PR #6 (`698da5f`), & PR #7 (`f7c918e`) seluruhnya ter-merge di `main` | `[CONFIRMED]` |
 | 2026-12-31 | `[S02]` | **Wajib Pre-Release Gate sebelum tag publik `v1.0.0` / `v1`:** lulus audit Tier 3 (*fresh-context / cross-model*), CI deterministik, uji live E2E, dan pengungkapan keterbatasan transparan di Release Notes | `[VERIFIED]` Audit ulang independen ChatGPT pada `f7c918e` memberi putusan **`READY WITH CONDITIONS`** (`SEDANG-01/02/03` TERTUTUP, Brain CI `#52981722852` 36/36 test PASS, live E2E SHA-pinned PASS, 11/11 Fresh-Context Behavioral Eval PASS) | `[CONFIRMED]` |
+| 2026-12-31 | `[S03]` | **Tahan tag `v1.0.0` (`1C, 2A, 3A`):** masukkan (1) *Hybrid Large-Scale Retrieval* (*write-time* `tags`/`links` + indeks statis `.ai/memory/search/` + auto-sharding arsip *append-only* + `scripts/query_memory.py` BM25+1-hop stdlib) & (2) *3-Layer Specialist Skills* (L1 Router `<=150` baris + L2 4 Playbook Emas `<=220` baris: teknis, riset, bisnis, audit kritis + L3 Verifier deterministik & *adversarial eval*) sebelum rilis `v1.0.0` | Ditetapkan pengguna (`1C, 2A, 3A`); menyentuh kontrak skema inti (`delta/facts/decisions/constraints` & `skills.json`) sehingga jauh lebih bersih dikunci sebelum `v1.0.0` publik | `[CONFIRMED]` |
 
 ---
 
@@ -39,14 +40,16 @@
 | 2026-12-31 | `[S01]` | Menumpuk semua keahlian ke 1 *Project Instruction* atau meminta LLM menulis ulang file memori penuh tiap sesi | `[VERIFIED]` Batas *Project Instructions* ChatGPT ~8.000 karakter; penulisan ulang penuh memicu *Context Collapse* (ACE) & *Compaction Cliff* (retensi aturan anjlok ke ~10% setelah 5 putaran) | Tidak ada kecuali batasan model & fenomena *compaction cliff* terselesaikan secara native |
 | 2026-12-31 | `[S01]` | *Self-critique* 2-pass internal di chat/konteks yang sama tanpa sinyal eksternal (untuk Tier 2) | `[VERIFIED]` Riset *Self-Correction Illusion* (arXiv:2606.05976; Tsui 2025) membuktikan 64,5% *Self-Correction Blind Spot* & *Confidence Amplification* | Hanya jika evaluasi memakai sinyal eksternal (tool/kode/search), model berbeda, atau sesi baru *fresh-context* |
 | 2026-12-31 | `[S01]` | Menjalankan Promptfoo ber-API-key pada PR dari fork eksternal di `OTAK-AI` publik | `[VERIFIED]` Promptfoo Docs (Des 2026) memperingatkan risiko pencurian secret & eksekusi kode arbitrer dari config PR tak terpercaya | Tidak ada — wajib tetap diisolasi khusus pemilik/branch internal |
+| 2026-12-31 | `[S03]` | Menggunakan Vector DB / Cloud Embedding API untuk retrieval memori `OTAK-AI` | `[VERIFIED]` Melanggar kendala 0 API key & 0 server berbayar, serta tidak dapat diakses konektor GitHub *read-only* di ChatGPT/Claude mobile | Hanya jika tersedia mekanisme embedding native tanpa API key/server di seluruh platform target |
+| 2026-12-31 | `[S03]` | Memperpanjang file `skills/*.md` menjadi 500–1.000 baris untuk menambah kedalaman spesialis | `[VERIFIED]` Membakar konteks mobile pada tugas ringan & menurunkan kepatuhan aturan (*Lost in the Middle*); diganti *3-Layer Progressive Disclosure* | Tidak ada — kedalaman wajib dipisah ke L2 Playbook on-demand & L3 Verifier deterministik |
 
 ---
 
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
-- **Status Rilis & Diskusi Terbuka (Sebelum Tag `v1.0.0` / `v1`):**
-  1. **Putusan Audit Independen ChatGPT (`f7c918e`):** **`READY WITH CONDITIONS`** — siap rilis sebagai `v1.0.0` & `v1` dengan 4 syarat catatan keterbatasan wajib di Release Notes: (a) *owner waiver* Promptfoo multi-provider (0 API key), (b) 11/11 behavioral eval adalah single-platform *fresh-context* Antigravity, (c) E2E privat bersifat *owner-supplied*, (d) WAL teruji untuk *process-crash recovery*, bukan *power-loss durability* (belum ada `fsync` direktori induk pasca-rename).
-  2. **Catatan Teknis Tag Push:** `brain-eval.yml` memiliki trigger `push: tags: ["v*"]`; tanpa API key, push tag akan memicu run merah kecuali `brain-eval.yml` di-disable sementara via `gh workflow disable` (tanpa ubah SHA `f7c918e`).
-  3. **Diskusi lanjutan pemilik** sebelum membuat tag publik `v1.0.0` + `v1` + GitHub Release & menentukan nasib repo privat `ach-santosi/otak-e2e-test`.
+- **Status Rilis & Implementasi Aktif (Pra-Tag `v1.0.0` / `v1`):**
+  1. **Dasar Sebelumnya (`f7c918e`):** Lulus audit ChatGPT `READY WITH CONDITIONS`; kini ditahan sementara untuk memasukkan paket peningkatan `1C, 2A, 3A` di branch `feat/retrieval-and-specialist-skills` sebelum rilis `v1.0.0` & `v1`.
+  2. **Catatan Teknis Tag Push:** `brain-eval.yml` memiliki trigger `push: tags: ["v*"]`; tanpa API key, push tag akan memicu run merah kecuali `brain-eval.yml` di-disable sementara via `gh workflow disable` (atau penyesuaian sebelum rilis).
+  3. **Syarat Rilis Baru:** Setelah PR `feat/retrieval-and-specialist-skills` lulus CI deterministik + stress test 1.000+ memori + uji live E2E di `otak-e2e-test` + audit Tier 3 *fresh-context*.
 - **Temuan Terverifikasi (`[VERIFIED]`):**
   - **`ach-santosi/OTAK-AI` `main` (`f7c918eb657eee32685f3fcacbc91b674ba0a9cd`, PR #7 ter-merge):** WAL Commit Journal (`.ai/inbox/.merge-txn.json`) di `merge_delta.py` + deteksi jurnal belum pulih di `validate_workspace.py` + 3 regression test crash-and-replay multi-titik. Brain CI `main` HIJAU (**Run `#52981722852`**, Job `#164042270433`, **36/36 unit test OK**).
   - **Uji Live E2E SHA-Pinned (`ach-santosi/otak-e2e-test` privat → `ach-santosi/OTAK-AI@f7c918e...`, 0 PAT):**
