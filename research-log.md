@@ -46,20 +46,22 @@
 ---
 
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
-- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `7aa496dc59530cf6615b67981b93d1b71a320503`):**
-  1. **Putusan Final Re-Audit Independen ChatGPT (`7aa496d`, PR #11):** **`READY`** (`KRITIS: 0 | SEDANG: 0 | RINGAN: 0`, 0 regresi; seluruh `K-01..02`, `S-01..05`, & `R-01..03` **`TERTUTUP`**).
-  2. **Trigger Tag Aman (`S-01` TERTUTUP):** `brain-eval.yml` sudah murni `workflow_dispatch`, sehingga push tag `v1.0.0` & `v1` tidak akan memicu run merah.
-  3. **Menunggu Persetujuan Pemilik untuk Eksekusi Final:** Buat tag publik `v1.0.0` + `v1`, terbitkan GitHub Release `v1.0.0` (dengan 6 pengungkapan keterbatasan transparan + catatan migrasi 1x `build_dashboard.py`), dan tentukan nasib `ach-santosi/otak-e2e-test`.
+- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `58fca443d4159edc83aee524951a1f606b99320e`):**
+  1. **Upgrade Maksimal 0-Server (Paket `1A`, PR #12 ter-merge di `58fca44`):** Menambah hard-gate CLI `scripts/emit_delta.py` (3 gerbang: skema, anti-symlink, *dry-run merge* + `--print-only`), retrieval sinonim ID↔EN + *fuzzy* 3-gram/`SequenceMatcher` + graf 2-hop, `evidence_audit.py --verify-urls` berpelindung SSRF, `security_hygiene_audit.py --with-external` (`ruff`/`bandit` lokal), linter baru `claim_citation_linter.py`, serta melengkapi **7/7 L2 Playbooks** (`prd-mvp-spec`, `executive-triage-handoff`, `evidence-backed-writing`).
+  2. **Status Audit & Gate:** Basis `7aa496d` (PR #11) sudah lulus **`READY`** dari ChatGPT (`K-01..02`, `S-01..05`, `R-01..03` TERTUTUP). Commit terbaru `58fca44` (PR #12) sudah lolos **Brain CI `main`** (`#53028324904`, **55/55 unit test OK**, L3 Security `LOLOS`) & **Live E2E** di `otak-e2e-test` (`brain-sync` `#53028456656`, `template-sync` `#53028502239`). Siap untuk re-audit singkat PR #12 oleh ChatGPT sebelum tag publik `v1.0.0` + `v1`.
 - **Temuan Terverifikasi (`[VERIFIED]`):**
-  - **`ach-santosi/OTAK-AI` `main` (`7aa496dc59530cf6615b67981b93d1b71a320503`, PR #11 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53023834445`** (`https://github.com/ach-santosi/OTAK-AI/actions/runs/53023834445`) — `build_brain.py --check` (`7.731/8.192` B), `validate_brain.py`, `validate_workspace.py`, **`security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0, 72 files)**, & **49/49 unit test OK**.
-  - **Basis Sebelumnya:** `83c6fe8` (PR #10, CI `#53022899077`, R-03 TERTUTUP); `6727729` (PR #9, CI `#53021515433`, K-01..R-02 TERTUTUP); `2f2ee4c` (PR #8, Live E2E `#53016287272` & `#53016401613`, Blind Eval `14/14` / `23/23` regex).
+  - **`ach-santosi/OTAK-AI` `main` (`58fca443d4159edc83aee524951a1f606b99320e`, PR #12 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53028324904`** — `build_brain.py --check` (`7.823/8.192` B), `validate_brain.py`, `validate_workspace.py`, `security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0), & **55/55 unit test OK**.
+  - **Live E2E `@58fca44` di `ach-santosi/otak-e2e-test`:** `emit_delta.py` → `brain-sync.yml` Run `#53028456656` (`173165c`) PASS; `template-sync.yml` (`mode: upgrade`) Run `#53028502239` (`b4f9bf5`) PASS (8s).
+  - **Basis Audit Sebelumnya:** `7aa496d` (PR #11, ChatGPT **`READY`**, CI `#53023834445`, 49/49 test); `2f2ee4c` (PR #8, Blind Eval `14/14` / `23/23` regex).
 - **Keterbatasan Transparan (Wajib Dicantumkan di Release Notes `v1.0.0`):**
-  - Retrieval berbasis static BM25 + 1-hop graph; `HYP` terkarantina; klasifikasi sumber `evidence_audit.py` heuristik format (bukan verifikasi otoritas); `security_hygiene_audit.py` static baseline stdlib (bukan pengganti DAST/pentest); Promptfoo manual via `workflow_dispatch` (butuh API key); live E2E privat & 14/14 blind behavioral eval berstatus *owner-supplied*; `atomic_write_text()` belum memanggil `fsync` direktori induk pasca-`os.replace()`.
+  - Retrieval berbasis static BM25 + sinonim ID↔EN + *fuzzy* + graf 1–2 hop (bukan *vector embedding* penuh); hard gate `emit_delta.py` berjalan di *executable* (Antigravity/CLI), sedangkan mobile *read-only* tetap divalidasi keras oleh CI `merge_delta.py`; `HYP` terkarantina; L3 verifiers bersifat statis/heuristik (kecuali flag opt-in `--verify-urls`/`--with-external`); Promptfoo manual via `workflow_dispatch` (butuh API key); live E2E privat & blind eval berstatus *owner-supplied*.
 
 ---
 
 ## 5. Parkir Ide (Simpan untuk Nanti)
-- *(kosong)*
+- **Pengembangan Tahap Lanjut "Di Atas Profesional" (Tier Pro / v2+ — di luar kendala 0-server/gratis v1):**
+  1. **Hard Runtime Interceptor / MCP Proxy:** Server perantara / MCP custom yang mencegat & memvalidasi output LLM sebelum tampil/tersimpan (tidak terbatas pada CLI/CI saja, termasuk untuk klien yang mendukung custom MCP).
+  2. **Hybrid Semantic Vector DB / Embedding Layer:** Menggabungkan BM25 + graf kita dengan *dense vector embeddings* (jika suatu saat pemilik mengizinkan API key embedding atau server vektor ringan) untuk pencarian makna lintas istilah total.
 
 ---
 
