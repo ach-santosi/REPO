@@ -7,7 +7,7 @@
 
 ## 1. Fokus Riset Aktif & Scope Lock
 - **Topik Utama:** Perancangan & implementasi AI Asisten Multi-Talenta sangat canggih berbasis `Konektor/MCP → Project Instructions → GitHub` (2 repo) untuk ChatGPT, Claude, & Antigravity
-- **Fase Saat Ini:** Fase 4 → **LULUS SIGN-OFF FINAL TIER 3 (`READY` pada `b1ed640`) — Siap Eksekusi Tag Publik `v1.0.0` + `v1` & GitHub Release**
+- **Fase Saat Ini:** Fase 4 → **Pengujian Nyata (*Dogfooding Gate*) `OTAK-AI@b1ed640` di `ach-santosi/otak-e2e-test` — Tag Publik `v1.0.0` + `v1` Ditahan Hingga Lulus**
 - **Target Hasil:** Repositori publik `ach-santosi/OTAK-AI` v1 + template `repo-proyek` (privat pengguna) yang anti-lupa, anti-putar, berani menolak berbasis bukti/data, multi-talenta, & cepat di iPhone/iPad
 - **Di Luar Lingkup (Out of Scope):** Menaruh memori/data pribadi pengguna di `ach-santosi/OTAK-AI`; membangun pabrik software kaku 1-domain seperti `AI-Orchestra`
 - **Kendala Utama:** Mobile-first (iPhone/iPad), langganan berbayar **hanya Antigravity** (tanpa langganan ChatGPT/Claude & tanpa API key developer), multi-domain (produktivitas + bisnis/riset + teknis/coding); `OTAK-AI` tetap kompatibel lintas platform sebagai repo publik
@@ -28,6 +28,7 @@
 | 2026-12-31 | `[S01]` | Kunci Spesifikasi **Fase 3A (`repo-proyek`)** & **Fase 3B (`OTAK-AI`)**: *Delta Inbox* + 5 tipe memori + `DASHBOARD.md` (≤100 baris); `core/*.md` dikompilasi CI jadi `dist/CORE_BUNDLE.md` (≤8 KB, aktual 7.722 byte) untuk 1x baca mobile; `bootstrap/project-instruction.md` (≤1.800 kar., aktual 1.685 kar.); 7 skill inti; Reusable Workflows pinned `@v1` | Spesifikasi lengkap tersimpan permanen di `handover-archive.md` bagian `[S01]`; M1–M4 + perbaikan audit PR #5 (`fcff1fb`), PR #6 (`698da5f`), & PR #7 (`f7c918e`) seluruhnya ter-merge di `main` | `[CONFIRMED]` |
 | 2026-12-31 | `[S02]` | **Wajib Pre-Release Gate sebelum tag publik `v1.0.0` / `v1`:** lulus audit Tier 3 (*fresh-context / cross-model*), CI deterministik, uji live E2E, dan pengungkapan keterbatasan transparan di Release Notes | `[VERIFIED]` Audit ulang independen ChatGPT pada `f7c918e` memberi putusan **`READY WITH CONDITIONS`** (`SEDANG-01/02/03` TERTUTUP, Brain CI `#52981722852` 36/36 test PASS, live E2E SHA-pinned PASS, 11/11 Fresh-Context Behavioral Eval PASS) | `[CONFIRMED]` |
 | 2026-12-31 | `[S03]` | **Tahan tag `v1.0.0` (`1C, 2A, 3A`):** masukkan (1) *Hybrid Large-Scale Retrieval* (*write-time* `tags`/`links` + indeks statis `.ai/memory/search/` + auto-sharding arsip *append-only* + `scripts/query_memory.py` BM25+1-hop stdlib) & (2) *3-Layer Specialist Skills* (L1 Router `<=150` baris + L2 4 Playbook Emas `<=220` baris: teknis, riset, bisnis, audit kritis + L3 Verifier deterministik & *adversarial eval*) sebelum rilis `v1.0.0` | Ditetapkan pengguna (`1C, 2A, 3A`); menyentuh kontrak skema inti (`delta/facts/decisions/constraints` & `skills.json`) sehingga jauh lebih bersih dikunci sebelum `v1.0.0` publik | `[CONFIRMED]` |
+| 2027-01-01 | `[S04]` | **Tahan tag publik `v1.0.0` & `v1` hingga lulus *Dogfooding Gate* nyata (`1B, 2A`):** upgrade `ach-santosi/otak-e2e-test` ke `OTAK-AI@b1ed640` & penuhi 4 kriteria lulus: (1) ≥5–10 sesi nyata lintas domain + `brain-sync.yml` 0 error, (2) ≥20 entri memori nyata + uji `query_memory.py`, (3) uji nyata 3 pilar (*No Re-litigation*, *Anti-Flip*, ≥2 L2 Playbook + L3 Verifier), (4) 0 bug kritis & gesekan mobile dibereskan | Ditetapkan pengguna (`1D` → `1B, 2A`); menjaga kontrak SemVer `v1.0.0` tetap fleksibel selama uji lapangan; reusable workflow berjalan penuh via pin SHA `@b1ed640` | `[CONFIRMED]` |
 
 ---
 
@@ -48,7 +49,7 @@
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
 - **Status Rilis (`ach-santosi/OTAK-AI` `main` = `b1ed640ea6db5fd34d5eee54734a3aa72f8935b1`):**
   1. **Putusan Final Re-Audit Independen Tier 3 ChatGPT (`b1ed640`, PR #15):** **`READY`** — seluruh temuan `K-01..K-03`, `S-01..S-04`, `S-08..S-10`, `R-01..R-02` **`CLOSED`**, `RELEASE_NOTES_v1.0.0.md` **`DISCLOSURE VERIFIED`**, dan 5/5 perintah CI publik lulus.
-  2. **Menunggu Persetujuan Pemilik untuk Eksekusi Final:** Buat & push tag publik `v1.0.0` + `v1`, terbitkan GitHub Release `v1.0.0` dari `RELEASE_NOTES_v1.0.0.md`, dan `git push` catatan `ach-santosi/REPO`.
+  2. **Status Tag Publik (`[OPEN]` — *Dogfooding Gate*):** Tag `v1.0.0` + `v1` & GitHub Release **ditahan** hingga lulus pengujian nyata di `ach-santosi/otak-e2e-test` (`@b1ed640`) sesuai 4 kriteria lulus (`[S04]`).
 - **Temuan Terverifikasi (`[VERIFIED]`):**
   - **`ach-santosi/OTAK-AI` `main` (`b1ed640ea6db5fd34d5eee54734a3aa72f8935b1`, PR #15 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53123964600`** (9s) — `build_brain.py --check` (`7.823/8.192` B), `validate_brain.py`, `validate_workspace.py`, `security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0), & **65/65 unit test OK**.
   - **Live E2E & Blind Eval (*Owner-Supplied*):** Live E2E `ach-santosi/otak-e2e-test` (`@58fca44`) `brain-sync` `#53028456656` & `template-sync` `#53028502239` PASS; Blind Behavioral Eval (`@2f2ee4c`) `14/14` (`23/23` regex) PASS.
