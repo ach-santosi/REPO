@@ -46,12 +46,12 @@
 ---
 
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
-- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `2df1e4960c41316a2e3712c82ae48db5673c33a5`):**
-  1. **Penutupan Audit Penuh `58fca44` (PR #13 ter-merge di `2df1e49`):** Menutup seluruh temuan valid: `K-01`/`K-03` (transport `http.client` terikat IP + TLS SNI + validasi tiap hop redirect maks. 3 + allowlist port 80/443 di `evidence_audit.py`), `K-02` (`emit_delta.py` fail-closed saat `.ai/config.json` hilang/symlink/rusak), `S-01` (tolak symlink workspace root), `S-02` (`_atomic_create_exclusive` `O_EXCL|O_NOFOLLOW` + `os.link`), `S-03` (*differential schema tests*), `S-04` (integritas referensi lintas 4 file `.ai/memory/search/*.json`), `S-08` (pin commit SHA 40-kar. semua GitHub Actions), `S-09` (sinkronisasi `emit_delta.py` di bootstrap `<=1.800` kar.), `S-10`/`R-02` (path binary & verdict `PERINGATAN`), & `R-01` (label hop dinamis).
-  2. **Status Gate:** Menunggu re-audit penutup ChatGPT pada commit `2df1e49` (diff `58fca44...2df1e49` + log publik Brain CI `#53060005088`) sebelum rilis tag publik `v1.0.0` + `v1`.
+- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `0cd276f1ef6cde8d6872183696adcb615d578818`):**
+  1. **Penutupan 3 Syarat Akhir Sign-Off (PR #14 ter-merge di `0cd276f`):** Menutup `S-01` (`_assert_no_symlink_ancestors` di `merge_delta.py` & `emit_delta.py` + test direct/parent/multi-level ancestor symlink), `S-02` (uji tabrakan langsung + balapan paralel 8-thread pada `_atomic_create_exclusive`), `S-03` (evaluator pembanding JSON Schema Draft 2020-12 stdlib terhadap seluruh **6/6 schema**), dan membuat **`RELEASE_NOTES_v1.0.0.md`** lengkap dengan pengungkapan batasan transparan.
+  2. **Status Gate:** Menunggu re-audit final ChatGPT pada commit `0cd276f` (diff `2df1e49...0cd276f` + log publik Brain CI `#53061081151`) untuk mengubah `BLOCKED` → **`READY`** sebelum tag publik `v1.0.0` + `v1`.
 - **Temuan Terverifikasi (`[VERIFIED]`):**
-  - **`ach-santosi/OTAK-AI` `main` (`2df1e4960c41316a2e3712c82ae48db5673c33a5`, PR #13 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53060005088`** — `build_brain.py --check` (`7.823/8.192` B), `validate_brain.py`, `validate_workspace.py`, `security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0), & **61/61 unit test OK**.
-  - **Basis Sebelumnya:** `58fca44` (PR #12, Paket `1A`, Live E2E `otak-e2e-test` `#53028456656` & `#53028502239`); `7aa496d` (PR #11, ChatGPT `READY`); `2f2ee4c` (PR #8, Blind Eval `14/14`).
+  - **`ach-santosi/OTAK-AI` `main` (`0cd276f1ef6cde8d6872183696adcb615d578818`, PR #14 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53061081151`** (8s) — `build_brain.py --check` (`7.823/8.192` B), `validate_brain.py`, `validate_workspace.py`, `security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0), & **64/64 unit test OK**.
+  - **Basis Sebelumnya:** `2df1e49` (PR #13, CI `#53060005088`, K-01..K-03 & 8/10 temuan CLOSED oleh ChatGPT); `58fca44` (PR #12, Paket `1A`, Live E2E `otak-e2e-test` `#53028456656` & `#53028502239`).
 - **Keterbatasan Transparan (Wajib Dicantumkan di Release Notes `v1.0.0`):**
   - Retrieval berbasis static BM25 + sinonim ID↔EN + *fuzzy* + graf 1–2 hop (bukan *vector embedding* penuh); hard gate `emit_delta.py` berjalan di *executable* (Antigravity/CLI), sedangkan mobile *read-only* tetap divalidasi keras oleh CI `merge_delta.py`; `HYP` terkarantina; L3 verifiers bersifat statis/heuristik (kecuali flag opt-in `--verify-urls`/`--with-external`); Promptfoo manual via `workflow_dispatch` (butuh API key); live E2E privat & blind eval berstatus *owner-supplied*.
 
