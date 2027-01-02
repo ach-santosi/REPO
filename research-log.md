@@ -7,7 +7,7 @@
 
 ## 1. Fokus Riset Aktif & Scope Lock
 - **Topik Utama:** Perancangan & implementasi AI Asisten Multi-Talenta sangat canggih berbasis `Konektor/MCP → Project Instructions → GitHub` (2 repo) untuk ChatGPT, Claude, & Antigravity
-- **Fase Saat Ini:** Fase 4 → **Pengujian Nyata (*Dogfooding Gate*) `OTAK-AI@b1ed640` di `ach-santosi/otak-e2e-test` — Tag Publik `v1.0.0` + `v1` Ditahan Hingga Lulus**
+- **Fase Saat Ini:** Fase 4 → **Pengujian Nyata (*Dogfooding Gate*) `OTAK-AI@596e326` di `ach-santosi/otak-e2e-test` — Tag Publik `v1.0.0` + `v1` Ditahan Hingga Lulus**
 - **Target Hasil:** Repositori publik `ach-santosi/OTAK-AI` v1 + template `repo-proyek` (privat pengguna) yang anti-lupa, anti-putar, berani menolak berbasis bukti/data, multi-talenta, & cepat di iPhone/iPad
 - **Di Luar Lingkup (Out of Scope):** Menaruh memori/data pribadi pengguna di `ach-santosi/OTAK-AI`; membangun pabrik software kaku 1-domain seperti `AI-Orchestra`
 - **Kendala Utama:** Mobile-first (iPhone/iPad), langganan berbayar **hanya Antigravity** (tanpa langganan ChatGPT/Claude & tanpa API key developer), multi-domain (produktivitas + bisnis/riset + teknis/coding); `OTAK-AI` tetap kompatibel lintas platform sebagai repo publik
@@ -47,13 +47,13 @@
 ---
 
 ## 4. Perbandingan & Bukti Teknis (`[OPEN]`)
-- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `b1ed640ea6db5fd34d5eee54734a3aa72f8935b1`):**
+- **Status Rilis (`ach-santosi/OTAK-AI` `main` = `596e326258e178b880400af2717566c0134232e2`):**
   1. **Putusan Final Re-Audit Independen Tier 3 ChatGPT (`b1ed640`, PR #15):** **`READY`** — seluruh temuan `K-01..K-03`, `S-01..S-04`, `S-08..S-10`, `R-01..R-02` **`CLOSED`**, `RELEASE_NOTES_v1.0.0.md` **`DISCLOSURE VERIFIED`**, dan 5/5 perintah CI publik lulus.
-  2. **Status Tag Publik (`[OPEN]` — *Dogfooding Gate*):** Tag `v1.0.0` + `v1` & GitHub Release **ditahan** hingga lulus pengujian nyata di `ach-santosi/otak-e2e-test` (`@b1ed640`) sesuai 4 kriteria lulus (`[S04]`).
-  3. **PR #16 (`3ddceb0`, `[OPEN]` menunggu review/merge pemilik):** Koreksi redaksi 3 mode runtime (termasuk konektor GitHub *read-write* ChatGPT/Claude web & mobile + *Python Sandbox*) di `core/MEMORY_PROTOCOL.md`, `dist/CORE_BUNDLE.md` (`7.878/8.192` B), `bootstrap/project-instruction.md`, `templates/user-workspace/AGENTS.md`, `README.md`, & `RELEASE_NOTES_v1.0.0.md`, serta penambahan 3 panduan rinci (`docs/SETUP_GUIDE.md`, `docs/DAILY_WORKFLOW.md`, `docs/TROUBLESHOOTING.md`) — **Brain CI PR #16 HIJAU** Run **`#53132303993`** (9s, 65/65 test OK, security audit 0/0/0).
+  2. **PR #16 Ter-merge (`596e326`):** Koreksi redaksi 3 mode runtime (termasuk konektor GitHub *read-write* ChatGPT/Claude web & mobile + *Python Sandbox*) di `core/MEMORY_PROTOCOL.md`, `dist/CORE_BUNDLE.md` (`7.878/8.192` B), `bootstrap/project-instruction.md`, `templates/user-workspace/AGENTS.md`, `README.md`, & `RELEASE_NOTES_v1.0.0.md`, serta penambahan 3 panduan rinci (`docs/SETUP_GUIDE.md`, `docs/DAILY_WORKFLOW.md`, `docs/TROUBLESHOOTING.md`).
+  3. **Status Tag Publik (`[OPEN]` — *Dogfooding Gate*):** Tag `v1.0.0` + `v1` & GitHub Release **ditahan** hingga lulus pengujian nyata di `ach-santosi/otak-e2e-test` (`@596e326`) sesuai 4 kriteria lulus (`[S04]`).
 - **Temuan Terverifikasi (`[VERIFIED]`):**
-  - **`ach-santosi/OTAK-AI` `main` (`b1ed640ea6db5fd34d5eee54734a3aa72f8935b1`, PR #15 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53123964600`** (9s) — `build_brain.py --check` (`7.823/8.192` B), `validate_brain.py`, `validate_workspace.py`, `security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0), & **65/65 unit test OK**.
-  - **Live E2E & Blind Eval (*Owner-Supplied*):** Live E2E `ach-santosi/otak-e2e-test` (`@b1ed640`) `brain-sync` `#53130139050` PASS (sebelumnya `@58fca44`: `brain-sync` `#53028456656` & `template-sync` `#53028502239` PASS); Blind Behavioral Eval (`@2f2ee4c`) `14/14` (`23/23` regex) PASS.
+  - **`ach-santosi/OTAK-AI` `main` (`596e326258e178b880400af2717566c0134232e2`, PR #16 ter-merge):** **Brain CI `main` HIJAU (Publik)** Run **`#53265346640`** (10s) — `build_brain.py --check` (`7.878/8.192` B), `validate_brain.py`, `validate_workspace.py`, `security_hygiene_audit.py --target .` (`LOLOS`, 0/0/0), & **65/65 unit test OK**.
+  - **Live E2E & Blind Eval (*Owner-Supplied*):** Live E2E `ach-santosi/otak-e2e-test` (`@596e326`) `brain-sync` **`#53265400859`** (9s) & `template-sync` (`mode: upgrade`, memperbarui `AGENTS.md` non-destruktif → `d465156`) **`#53265439241`** PASS; Blind Behavioral Eval (`@2f2ee4c`) `14/14` (`23/23` regex) PASS.
 - **Keterbatasan Transparan (Tercantum di `RELEASE_NOTES_v1.0.0.md`):**
   - Retrieval berbasis static BM25 + sinonim ID↔EN + *fuzzy* + graf 1–2 hop (bukan *vector embedding* penuh); di *repo-mounted shell* (Antigravity/CLI), hard gate `emit_delta.py` berjalan sebelum push, sedangkan konektor GitHub *read-write* (ChatGPT/Claude web & mobile, gratis/berbayar) menulis & push langsung `.ai/inbox/*.json` dan divalidasi keras oleh CI `merge_delta.py` (opsi *Python Sandbox* untuk L3/JSON bila tersedia; fallback cetak JSON hanya untuk konektor *read-only*); `HYP` terkarantina; L3 verifiers bersifat statis/heuristik (kecuali flag opt-in `--verify-urls`/`--with-external`); Promptfoo manual via `workflow_dispatch` (butuh API key); live E2E privat & blind eval berstatus *owner-supplied*.
 
